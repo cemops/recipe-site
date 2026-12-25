@@ -1,4 +1,20 @@
 #!/usr/bin/env node
+/*
+ * build.js — generates the category menu pages and recipes.json.
+ *
+ * Scans each category folder under kirk/, reads every recipe .html file,
+ * and writes:
+ *   - kirk/<cat>/<cat>.html   (the category menu page)
+ *   - kirk/recipes.json       (index used by the menus' search)
+ *
+ * Favorites: a recipe file whose name begins with "*" is a favorite. Favorites
+ * sort to the TOP of their category (then alphabetical), are marked with a star,
+ * and carry a "fav": true flag in recipes.json. Nothing is renamed — the "*" in
+ * the filename is all that marks a favorite.
+ *
+ * Run on each deploy (Cloudflare build command: node build.js), or by hand.
+ * No dependencies — Node built-ins only.
+ */
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "kirk");
@@ -17,6 +33,9 @@ function isNotRecipe(cat, file) {
   if (file === cat + ".html") return true;
   if (file.toLowerCase() === "evernote_index.html") return true;
   return false;
+}
+function isFavorite(file) {
+  return /^\*/.test(file);
 }
 function cleanFromFilename(file) {
   return file.replace(/^\*+/, "").replace(/\.html$/i, "").replace(/_/g, " ").replace(/\s+/g, " ").trim();
@@ -37,8 +56,16 @@ function extractText(html) {
 function esc(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
+// Favorites first, then alphabetical by title.
+function byFavThenTitle(a, b) {
+  if (a.fav !== b.fav) return a.fav ? -1 : 1;
+  return a.title.toLowerCase().localeCompare(b.title.toLowerCase());
+}
 function categoryPage(label, items) {
-  const lis = items.map(r => `      <li><a target="_blank" href="${r.url}">${esc(r.title)}</a></li>`).join("\n");
+  const lis = items.map(r => {
+    const star = r.fav ? '<span title="Favorite" style="color:#e0a800;">&#9733;</span> ' : "";
+    return `      <li>${star}<a target="_blank" href="${r.url}">${esc(r.title)}</a></li>`;
+  }).join("\n");
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -80,6 +107,7 @@ ${lis}
 }
 const manifest = [];
 let total = 0;
+let favCount = 0;
 for (const [cat, label] of Object.entries(CATEGORIES)) {
   const dir = path.join(ROOT, cat);
   if (!fs.existsSync(dir)) { console.warn(`(skip) missing folder: kirk/${cat}`); continue; }
@@ -88,17 +116,20 @@ for (const [cat, label] of Object.entries(CATEGORIES)) {
   for (const file of files) {
     const html = fs.readFileSync(path.join(dir, file), "utf8");
     const title = extractTitle(html, file);
+    const fav = isFavorite(file);
+    if (fav) favCount++;
     const url = `/${cat}/${encodeURIComponent(file)}`;
-    items.push({ title, url });
-    manifest.push({ category: cat, categoryLabel: label, title, url, text: extractText(html) });
+    items.push({ title, url, fav });
+    manifest.push({ category: cat, categoryLabel: label, title, url, fav, text: extractText(html) });
   }
-  items.sort((a, b) => a.title.toLowerCase().localeCompare(b.title.toLowerCase()));
+  items.sort(byFavThenTitle);
   fs.writeFileSync(path.join(dir, cat + ".html"), categoryPage(label, items));
-  console.log(`${label}: ${items.length} recipes -> kirk/${cat}/${cat}.html`);
+  const favs = items.filter(i => i.fav).length;
+  console.log(`${label}: ${items.length} recipes (${favs} favorites) -> kirk/${cat}/${cat}.html`);
   total += items.length;
 }
-manifest.sort((a, b) => a.title.toLowerCase().localeCompare(b.title.toLowerCase()));
+manifest.sort((a, b) => a.category.localeCompare(b.category) || byFavThenTitle(a, b));
 fs.writeFileSync(path.join(ROOT, "recipes.json"), JSON.stringify(manifest));
 const kb = (fs.statSync(path.join(ROOT, "recipes.json")).size / 1024).toFixed(1);
-console.log(`\nTotal: ${total} recipes across ${Object.keys(CATEGORIES).length} categories`);
+console.log(`\nTotal: ${total} recipes across ${Object.keys(CATEGORIES).length} categories (${favCount} favorites)`);
 console.log(`Wrote kirk/recipes.json (${kb} KB)`);

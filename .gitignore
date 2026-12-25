@@ -15,3 +15,8 @@ Welcome_home_Da_Sung.html
 *~
 .DS_Store
 *.swp
+
+# Backup copies (also catch -back / -bach typo)
+*-back.*
+*-bach.*
+*_back.*
