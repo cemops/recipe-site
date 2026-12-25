@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  RECIPE TEMPLATE  —  copy this file to add a new recipe
+  ============================================================================
+
+  HOW TO USE:
+  1. Copy this file into the right category folder and rename it:
+        kirk/entrees/Chicken_Marsala.html
+        kirk/desserts/Apple_Pie.html
+        ...one of: appetizers, entrees, sides, soup_salad, sauces,
+                   desserts, breakfast, jelayne
+
+  2. Filename tips:
+        - Use underscores instead of spaces:  Chicken_Marsala.html
+        - To mark it a FAVORITE (sorts to the top of its menu with a star),
+          start the filename with a *   ->   *Chicken_Marsala.html
+        - One file per recipe. Don't keep both a spaced and an underscored copy.
+
+  3. Fill in the four FILL-IN spots below (search for  FILL IN ):
+        - the page <title>
+        - the <h1> recipe name
+        - the ingredient checkboxes
+        - the instruction checkboxes
+     (Optional subtitle and photos are marked too.)
+
+  4. Commit and push to main. Cloudflare rebuilds automatically — the recipe
+     shows up in its category menu and in search on its own. You never edit the
+     menu pages or the search by hand.
+
+  Notes:
+    - The <title> is what shows in the menu list and in search results, so set it.
+    - Leave the nav/header/footer <script> blocks exactly as they are; they pull
+      in the shared bars that every page shares.
+    - This template file lives at the repo root (outside kirk/), so it is never
+      served or listed on the live site. It's only here to copy from.
+  ============================================================================
+-->
+<html>
+<head>
+    <!-- FILL IN: the recipe name, between the <title> tags -->
+    <title>Recipe Name</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-light-green.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/css/font-awesome.min.css">
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+</head>
+<body>
+
+<!-- Navigation bar (leave as-is) -->
+<div id="nav-placeholder"></div>
+<script>$(function(){ $("#nav-placeholder").load("/css/nav_kirk.html"); });</script>
+<!-- end Navigation bar -->
+
+<!-- Header (leave as-is) -->
+<div id="header-placeholder"></div>
+<script>$(function(){ $("#header-placeholder").load("/css/header_kirk.html"); });</script>
+<!-- end Header -->
+
+<!-- Recipe Container -->
+<div class="w3-container w3-card-4 w3-margin">
+
+    <!-- Title -->
+    <div class="w3-row">
+        <div class="w3-center w3-theme-d1">
+            <!-- FILL IN: the recipe name (same as the <title> above) -->
+            <h1>Recipe Name</h1>
+        </div>
+    </div>
+
+    <!-- OPTIONAL subtitle: servings, prep time, source, a note.
+         Delete this block if you don't want one. -->
+    <div class="w3-row">
+        <div class="w3-center">
+            <p><em>Serves 4 &nbsp;|&nbsp; Prep 15 min</em></p>
+        </div>
+    </div>
+
+    <!-- Ingredients & Instructions Row -->
+    <div class="w3-row">
+        <div class="w3-col m2"><br></div>
+
+        <!-- Ingredients Column -->
+        <div class="w3-col m4 w3-theme-l4 w3-padding">
+            <h3>Ingredients:</h3>
+            <button onclick="clearAllCheckboxes();">Delete All</button>
+
+            <!-- FILL IN: one line per ingredient. Copy a line to add more,
+                 delete lines you don't need. Keep the <div>...</div> wrapper. -->
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">1 cup example ingredient</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">2 tbsp another ingredient</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Salt and pepper to taste</div>
+
+            <!-- Want sub-groups (e.g. "Sauce:")? Add a heading like this between lines:
+                 <h4>Sauce:</h4>  -->
+        </div>
+
+        <!-- Instructions Column -->
+        <div class="w3-col m4 w3-theme-l4 w3-padding">
+            <h3>Instructions:</h3>
+            <button onclick="clearAllCheckboxes();">Delete All</button>
+
+            <!-- FILL IN: one line per step. Copy a line to add more. -->
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">First step goes here.</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Second step goes here.</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Third step goes here.</div>
+        </div>
+
+        <div class="w3-col m2"><br></div>
+    </div>
+
+    <!-- OPTIONAL image row. To add photos: put the image files in kirk/images/,
+         then uncomment the <img> lines and point src at them. Delete this whole
+         block if you don't want photos. -->
+    <div class="w3-row w3-padding-32">
+        <div class="w3-col m2"><br></div>
+        <div class="w3-col m4 w3-center">
+            Image - add later
+            <!-- <img src="/images/your_recipe-1.jpg" alt="Recipe Name" style="width:90%"> -->
+        </div>
+        <div class="w3-col m4 w3-center">
+            Image - add later
+            <!-- <img src="/images/your_recipe-2.jpg" alt="Recipe Name" style="width:90%"> -->
+        </div>
+        <div class="w3-col m2"><br></div>
+    </div>
+
+</div>
+<!-- end Recipe Container -->
+
+<!-- Footer (leave as-is) -->
+<div id="footer-placeholder"></div>
+<script>$(function(){ $("#footer-placeholder").load("/css/footer_kirk.html"); });</script>
+<!-- end Footer -->
+
+<script>
+function clearAllCheckboxes() {
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+}
+</script>
+
+</body>
+</html>
