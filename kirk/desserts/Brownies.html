@@ -1,81 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brownies</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
-        .container {
-            width: 80%;
-            margin: 0 auto;
-        }
-        h1 {
-            text-align: center;
-            color: #4CAF50;
-        }
-        .recipe {
-            margin: 20px 0;
-        }
-        .recipe h2 {
-            color: #333;
-            border-bottom: 2px solid #4CAF50;
-        }
-        .recipe ul {
-            list-style-type: none;
-            padding: 0;
-        }
-        .recipe ul li {
-            background: #f4f4f4;
-            margin: 5px 0;
-            padding: 10px;
-            border-radius: 5px;
-        }
-        .instructions {
-            margin-top: 20px;
-        }
-        .instructions ol {
-            padding-left: 20px;
-        }
-        .instructions ol li {
-            margin: 10px 0;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-light-green.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/css/font-awesome.min.css">
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Brownies</h1>
-        
-        <div class="recipe">
-            <h2>Ingredients</h2>
-            <ul>
-                <li>1/2 Cup Shortening</li>
-                <li>1 Cup Sugar</li>
-                <li>2 Eggs</li>
-                <li>3/4 Cup Flour</li>
-                <li>1/4 tsp Salt</li>
-                <li>1/2 tsp Baking Powder</li>
-                <li>2 Squares Unsweetened Chocolate</li>
-                <li>1 tsp Vanilla</li>
-            </ul>
+<!-- Navigation bar -->
+<div id="nav-placeholder"></div>
+<script>$(function(){ $("#nav-placeholder").load("/css/nav_kirk.html"); });</script>
+<!-- end Navigation bar -->
+
+<!-- Header -->
+<div id="header-placeholder"></div>
+<script>$(function(){ $("#header-placeholder").load("/css/header_kirk.html"); });</script>
+<!-- end Header -->
+
+<!-- Recipe Container -->
+<div class="w3-container w3-card-4 w3-margin">
+
+    <!-- Title -->
+    <div class="w3-row"><div class="w3-center w3-theme-d1"><h1>Brownies</h1></div></div>
+
+    <!-- Ingredients & Instructions Row -->
+    <div class="w3-row">
+        <div class="w3-col m2"><br></div>
+
+        <!-- Ingredients Column -->
+        <div class="w3-col m4 w3-theme-l4 w3-padding">
+            <h3>Ingredients:</h3>
+            <button onclick="clearAllCheckboxes();">Delete All</button>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">1/2 Cup Shortening</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">1 Cup Sugar</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">2 Eggs</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">3/4 Cup Flour</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">1/4 tsp Salt</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">1/2 tsp Baking Powder</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">2 Squares Unsweetened Chocolate</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">1 tsp Vanilla</div>
         </div>
 
-        <div class="instructions">
-            <h2>Instructions</h2>
-            <ol>
-                <li>Cream the shortening, then add sugar and well-beaten eggs.</li>
-                <li>Sift flour once, measure, then sift flour, salt, and baking powder together, and add to the creamed mixture.</li>
-                <li>Add the melted unsweetened chocolate.</li>
-                <li>Stir in the vanilla extract.</li>
-                <li>Pour into a well-greased utility dish.</li>
-                <li>Bake at 350°F for 30 minutes.</li>
-            </ol>
+        <!-- Instructions Column -->
+        <div class="w3-col m4 w3-theme-l4 w3-padding">
+            <h3>Instructions:</h3>
+            <button onclick="clearAllCheckboxes();">Delete All</button>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Cream the shortening, then add sugar and well-beaten eggs.</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Sift flour once, measure, then sift flour, salt, and baking powder together, and add to the creamed mixture.</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Add the melted unsweetened chocolate.</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Stir in the vanilla extract.</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Pour into a well-greased utility dish.</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Bake at 350°F for 30 minutes.</div>
         </div>
+
+        <div class="w3-col m2"><br></div>
     </div>
+
+    <!-- Image Row -->
+    <div class="w3-row w3-padding-32">
+        <div class="w3-col m2"><br></div>
+        <div class="w3-col m4 w3-center">Image - add later <!-- <img src="/images/brownies-1.jpg" alt="Brownies" style="width:90%"> --></div>
+        <div class="w3-col m4 w3-center">Image - add later <!-- <img src="/images/brownies-2.jpg" alt="Brownies" style="width:90%"> --></div>
+        <div class="w3-col m2"><br></div>
+    </div>
+
+</div>
+<!-- end Recipe Container -->
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+<script>$(function(){ $("#footer-placeholder").load("/css/footer_kirk.html"); });</script>
+<!-- end Footer -->
+
+<script>
+function clearAllCheckboxes() {
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+}
+</script>
 
 </body>
 </html>

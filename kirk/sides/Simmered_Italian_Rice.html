@@ -7,26 +7,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
     <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-light-green.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/css/font-awesome.min.css">
     <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
 </head>
+
 <body>
 
 <!-- Navigation bar -->
 <div id="nav-placeholder"></div>
 <script>
-  $(function(){
+$(function(){
     $("#nav-placeholder").load("/css/nav_kirk.html");
-  });
+});
 </script>
 <!-- end Navigation bar -->
 
 <!-- Header -->
 <div id="header-placeholder"></div>
 <script>
-  $(function(){
+$(function(){
     $("#header-placeholder").load("/css/header_kirk.html");
-  });
+});
 </script>
 <!-- end Header -->
 
@@ -37,56 +38,55 @@
     <div class="w3-row">
         <div class="w3-center w3-theme-d1">
             <h1>Simmered Italian Rice</h1>
-            <p><em>Serves 4</em></p>
         </div>
     </div>
 
+    <!-- Ingredients & Directions Row -->
     <div class="w3-row">
-        <div class="w3-col m1"><br></div>
+        <div class="w3-col m2"><br></div>
 
-        <div class="w3-col m10">
+        <!-- Ingredients Column -->
+        <div class="w3-col m4 w3-theme-l4 w3-padding">
+            <h3>Ingredients</h3>
+            <button onclick="clearAllCheckboxes();">Delete All</button>
 
-            <!-- Ingredients -->
-            <div class="w3-row w3-padding-small">
-                <div class="w3-col m12 w3-theme-l4 w3-padding">
-                    <h3>Ingredients</h3>
-                    <button onclick="clearAllCheckboxes();">Delete All</button>
-
-                    <div class="list-todo-container"><input type="checkbox" class="list-todo"> 2 cups chicken broth</div>
-                    <div class="list-todo-container"><input type="checkbox" class="list-todo"> 1 teaspoon Italian seasoning, crushed</div>
-                    <div class="list-todo-container"><input type="checkbox" class="list-todo"> 1 cup uncooked long-grain white rice</div>
-                    <div class="list-todo-container"><input type="checkbox" class="list-todo"> 1 cup chopped fresh spinach</div>
-                    <div class="list-todo-container"><input type="checkbox" class="list-todo"> 1/2 cup grated Parmesan cheese</div>
-                </div>
-            </div>
-
-            <!-- Instructions -->
-            <div class="w3-row w3-padding-small">
-                <div class="w3-col m12 w3-theme-l4 w3-padding">
-                    <h3>Instructions</h3>
-
-                    <div class="list-todo-container"><input type="checkbox" class="list-todo"> Heat broth and Italian seasoning in a 2-quart saucepan over medium-high heat to a boil.</div>
-                    <div class="list-todo-container"><input type="checkbox" class="list-todo"> Stir in the rice and spinach. Reduce heat to low.</div>
-                    <div class="list-todo-container"><input type="checkbox" class="list-todo"> Cover and cook for 20 minutes, or until rice is tender.</div>
-                    <div class="list-todo-container"><input type="checkbox" class="list-todo"> Stir in Parmesan cheese. Serve with additional cheese.</div>
-                </div>
-            </div>
-
+            <p>
+                <div class="list-todo-container"><input type="checkbox" class="list-todo">2 Cups Chicken Broth</div>
+                <div class="list-todo-container"><input type="checkbox" class="list-todo">1 teaspoon Italian seasoning, crushed</div>
+                <div class="list-todo-container"><input type="checkbox" class="list-todo">1 Cup uncooked long-grain white rice</div>
+                <div class="list-todo-container"><input type="checkbox" class="list-todo">1 Cup chopped fresh spinach</div>
+                <div class="list-todo-container"><input type="checkbox" class="list-todo">1/2 Cup grated Parmesan cheese</div>
+            </p>
         </div>
 
-        <div class="w3-col m1"><br></div>
+        <!-- Directions Column -->
+        <div class="w3-col m4 w3-theme-l4 w3-padding">
+            <h3>Instructions</h3>
+            <button onclick="clearAllCheckboxes();">Delete All</button>
+
+            <p>
+                <div class="list-todo-container"><input type="checkbox" class="list-todo">Heat the broth and Italian seasoning in a 2-quart saucepan over medium-high heat to a boil.</div>
+                <div class="list-todo-container"><input type="checkbox" class="list-todo">Stir the rice and spinach in the saucepan. Reduce the heat to low.</div>
+                <div class="list-todo-container"><input type="checkbox" class="list-todo">Cover and cook for 20 minutes or until the rice is tender.</div>
+                <div class="list-todo-container"><input type="checkbox" class="list-todo">Stir in the cheese. Serve with additional cheese.</div>
+            </p>
+        </div>
+
+        <div class="w3-col m2"><br></div>
     </div>
 
-    <!-- Image Row (Optional) -->
+    <!-- Image Row -->
     <div class="w3-row w3-padding-32">
         <div class="w3-col m2"><br></div>
 
         <div class="w3-col m4 w3-center">
-            <img src="/images/italianrice1.jpg" alt="Simmered Italian Rice" style="width:90%">
+            Image - add later
+            <!-- <img src="/images/simmered_italian_rice-1.jpg" alt="Simmered Italian Rice" style="width:90%"> -->
         </div>
 
         <div class="w3-col m4 w3-center">
-            <img src="/images/italianrice2.jpg" alt="Italian Rice Bowl" style="width:90%">
+            Image - add later
+            <!-- <img src="/images/simmered_italian_rice-2.jpg" alt="Simmered Italian Rice" style="width:90%"> -->
         </div>
 
         <div class="w3-col m2"><br></div>
@@ -95,14 +95,14 @@
 </div>
 <!-- end Recipe Container -->
 
-<!-- Footer -->
+<!--Footer-->
 <div id="footer-placeholder"></div>
 <script>
-  $(function(){
+$(function(){
     $("#footer-placeholder").load("/css/footer_kirk.html");
-  });
+});
 </script>
-<!-- end Footer -->
+<!--end Footer-->
 
 <script>
 function clearAllCheckboxes() {

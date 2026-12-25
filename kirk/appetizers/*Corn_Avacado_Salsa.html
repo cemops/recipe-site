@@ -2,38 +2,89 @@
 <html>
 <head>
     <title>Corn / Avocado Salsa</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-light-green.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.3.0/css/font-awesome.min.css">
+    <script src="https://code.jquery.com/jquery-1.10.2.js"></script>
 </head>
 <body>
-    <h1>Corn / Avocado Salsa</h1>
-    <h2>Ingredients:</h2>
-    <ul>
-        <li>2 Bags Frozen White / Yellow Corn</li>
-        <li>2 Avocados</li>
-        <li>2 Small Cans Sliced Black Olives</li>
-        <li>1 Small Red Onion</li>
-        <li>Cilantro</li>
-        <li>Dressing:</li>
-        <ul>
-            <li>Red Wine Vinegar</li>
-            <li>Lime Juice</li>
-            <li>Olive Oil</li>
-            <li>Salt</li>
-            <li>Pepper</li>
-        </ul>
-    </ul>
-    <h2>Directions:</h2>
-    <ol>
-        <li>Prepare the Ingredients:
-            <ul>
-                <li>Thaw the Corn</li>
-                <li>Dice the Avocado and place in a small bowl with lime juice. Cover and refrigerate for at least 1/2 hour.</li>
-                <li>Dice the Black Olive Slices</li>
-                <li>Dice the Red Onion</li>
-                <li>Mince the Cilantro</li>
-            </ul>
-        </li>
-        <li>Combine all the Ingredients</li>
-        <li>Then add the Dressing and lightly stir</li>
-    </ol>
+
+<!-- Navigation bar -->
+<div id="nav-placeholder"></div>
+<script>$(function(){ $("#nav-placeholder").load("/css/nav_kirk.html"); });</script>
+<!-- end Navigation bar -->
+
+<!-- Header -->
+<div id="header-placeholder"></div>
+<script>$(function(){ $("#header-placeholder").load("/css/header_kirk.html"); });</script>
+<!-- end Header -->
+
+<!-- Recipe Container -->
+<div class="w3-container w3-card-4 w3-margin">
+
+    <!-- Title -->
+    <div class="w3-row"><div class="w3-center w3-theme-d1"><h1>Corn / Avocado Salsa</h1></div></div>
+
+    <!-- Ingredients & Instructions Row -->
+    <div class="w3-row">
+        <div class="w3-col m2"><br></div>
+
+        <!-- Ingredients Column -->
+        <div class="w3-col m4 w3-theme-l4 w3-padding">
+            <h3>Ingredients:</h3>
+            <button onclick="clearAllCheckboxes();">Delete All</button>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">2 Bags Frozen White / Yellow Corn</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">2 Avocados</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">2 Small Cans Sliced Black Olives</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">1 Small Red Onion</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Cilantro</div>
+            <h4>Dressing:</h4>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Red Wine Vinegar</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Lime Juice</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Olive Oil</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Salt</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Pepper</div>
+        </div>
+
+        <!-- Instructions Column -->
+        <div class="w3-col m4 w3-theme-l4 w3-padding">
+            <h3>Instructions:</h3>
+            <button onclick="clearAllCheckboxes();">Delete All</button>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Thaw the corn</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Dice the avocado and place in a small bowl with lime juice; cover and refrigerate for at least 1/2 hour</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Dice the black olive slices</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Dice the red onion</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Mince the cilantro</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Combine all the ingredients</div>
+            <div class="list-todo-container"><input type="checkbox" class="list-todo">Add the dressing and lightly stir</div>
+        </div>
+
+        <div class="w3-col m2"><br></div>
+    </div>
+
+    <!-- Image Row -->
+    <div class="w3-row w3-padding-32">
+        <div class="w3-col m2"><br></div>
+        <div class="w3-col m4 w3-center">Image - add later <!-- <img src="/images/corn_avocado_salsa-1.jpg" alt="Corn / Avocado Salsa" style="width:90%"> --></div>
+        <div class="w3-col m4 w3-center">Image - add later <!-- <img src="/images/corn_avocado_salsa-2.jpg" alt="Corn / Avocado Salsa" style="width:90%"> --></div>
+        <div class="w3-col m2"><br></div>
+    </div>
+
+</div>
+<!-- end Recipe Container -->
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+<script>$(function(){ $("#footer-placeholder").load("/css/footer_kirk.html"); });</script>
+<!-- end Footer -->
+
+<script>
+function clearAllCheckboxes() {
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+}
+</script>
+
 </body>
 </html>
